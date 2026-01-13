@@ -59,9 +59,8 @@ startBtn.addEventListener('click', startGame);
 pauseBtn.addEventListener('click', togglePause);
 
 function startGame() {
-    if (gameStarted && !isPaused) {
-        resetGame();
-    }
+    // Toujours réinitialiser le jeu au démarrage
+    resetGame();
 
     gameStarted = true;
     isPaused = false;
@@ -91,6 +90,12 @@ function resetGame() {
 
 function update() {
     if (isPaused || !gameStarted) return;
+
+    // Attendre que le joueur choisisse une direction avant de bouger
+    if (dx === 0 && dy === 0) {
+        draw();
+        return;
+    }
 
     // Déplacer le serpent
     const head = { x: snake[0].x + dx, y: snake[0].y + dy };
